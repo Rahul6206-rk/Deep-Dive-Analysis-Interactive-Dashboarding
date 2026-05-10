@@ -1,0 +1,298 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.dash{padding:1.5rem 0}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-dot{width:28px;height:28px;border-radius:6px;background:#185FA5;display:flex;align-items:center;justify-content:center}
+.brand-dot i{color:#E6F1FB;font-size:15px}
+.brand-name{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.brand-sub{font-size:12px;color:var(--color-text-secondary)}
+.filters{display:flex;gap:8px;align-items:center}
+.filters select{font-size:12px;padding:5px 8px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer}
+.tab-bar{display:flex;gap:4px;margin-bottom:1.5rem;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:0}
+.tab{padding:6px 14px;font-size:13px;cursor:pointer;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;color:var(--color-text-secondary);border:none;background:transparent;border-bottom:2px solid transparent;margin-bottom:-0.5px}
+.tab.active{color:#185FA5;border-bottom:2px solid #185FA5;font-weight:500}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:1.5rem}
+.kcard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px 16px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);transition:border-color 0.15s}
+.kcard:hover,.kcard.sel{border-color:#185FA5}
+.kcard.sel{background:#E6F1FB}
+.klabel{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px}
+.kval{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.kdelta{font-size:12px;display:flex;align-items:center;gap:3px}
+.up{color:#0F6E56}.down{color:#A32D2D}
+.section-row{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:1.5rem}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+.panel-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem}
+.panel-sub{font-size:11px;color:var(--color-text-secondary);margin-left:6px;font-weight:400}
+.seg-bar{margin-bottom:10px}
+.seg-label{display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.seg-track{height:7px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+.seg-fill{height:100%;border-radius:4px;transition:width 0.6s ease}
+.bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:1.5rem}
+.insight-list{list-style:none}
+.insight-list li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;color:var(--color-text-secondary)}
+.insight-list li:last-child{border-bottom:none}
+.ins-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.ins-icon.info{background:#E6F1FB}.ins-icon.info i{color:#185FA5}
+.ins-icon.warn{background:#FAEEDA}.ins-icon.warn i{color:#854F0B}
+.ins-icon.good{background:#EAF3DE}.ins-icon.good i{color:#3B6D11}
+.ins-icon.danger{background:#FCEBEB}.ins-icon.danger i{color:#A32D2D}
+.ins-text strong{display:block;font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.kpi-def-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kdef{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;border:0.5px solid var(--color-border-tertiary)}
+.kdef-name{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.kdef-formula{font-size:11px;font-family:var(--font-mono);background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:4px;padding:4px 8px;margin:6px 0;color:#185FA5}
+.kdef-why{font-size:11px;color:var(--color-text-secondary);line-height:1.5}
+.kdef-val{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-top:8px}
+.tab-content{display:none}.tab-content.active{display:block}
+.scatter-wrap{position:relative;width:100%;height:220px}
+.funnel-row{display:flex;align-items:center;margin-bottom:8px;gap:8px}
+.funnel-label{font-size:11px;color:var(--color-text-secondary);width:90px;text-align:right;flex-shrink:0}
+.funnel-bar-wrap{flex:1;height:24px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+.funnel-fill{height:100%;display:flex;align-items:center;padding-left:8px;font-size:11px;color:#fff;font-weight:500;border-radius:4px;transition:width 0.7s ease}
+.funnel-count{font-size:11px;color:var(--color-text-secondary);width:50px;flex-shrink:0}
+.legend-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--color-text-secondary)}
+.leg-sq{width:10px;height:10px;border-radius:2px}
+</style>
+
+<h2 class="sr-only">Business KPI Interactive Dashboard — e-commerce analytics with conversion, churn, AOV, CAC, and NPS metrics</h2>
+
+<div class="dash">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-dot"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+      <div>
+        <div class="brand-name">PulseBI Dashboard</div>
+        <div class="brand-sub">E-Commerce Analytics · FY 2024</div>
+      </div>
+    </div>
+    <div class="filters">
+      <select id="qFilter" onchange="updateAll()">
+        <option value="all">All Year</option>
+        <option value="q1">Q1</option>
+        <option value="q2">Q2</option>
+        <option value="q3">Q3</option>
+        <option value="q4">Q4</option>
+      </select>
+      <select id="segFilter" onchange="updateAll()">
+        <option value="all">All Segments</option>
+        <option value="b2c">B2C</option>
+        <option value="b2b">B2B</option>
+        <option value="enterprise">Enterprise</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="switchTab('overview',this)">Overview</button>
+    <button class="tab" onclick="switchTab('deepdive',this)">Deep-Dive: Churn</button>
+    <button class="tab" onclick="switchTab('kpidefs',this)">KPI Definitions</button>
+  </div>
+
+  <div id="overview" class="tab-content active">
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="section-row">
+      <div class="panel">
+        <div class="panel-title">Monthly KPI Trend <span class="panel-sub" id="trendLabel">Conversion Rate (%)</span></div>
+        <div class="legend-row" id="trendLegend"></div>
+        <div style="position:relative;width:100%;height:200px"><canvas id="trendChart" role="img" aria-label="Monthly KPI trend line chart over 12 months">Monthly trend data for selected KPI across the year.</canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Revenue by Segment</div>
+        <div id="segBars"></div>
+      </div>
+    </div>
+    <div class="bottom-row">
+      <div class="panel">
+        <div class="panel-title">Acquisition Funnel</div>
+        <div id="funnel"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Key Insights</div>
+        <ul class="insight-list" id="insights"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="deepdive" class="tab-content">
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="kcard sel"><div class="klabel">Current Churn Rate</div><div class="kval">4.8%</div><div class="kdelta down"><i class="ti ti-arrow-up" style="font-size:11px"></i>0.3% vs last Q</div></div>
+      <div class="kcard"><div class="klabel">Customers at Risk</div><div class="kval">1,240</div><div class="kdelta down"><i class="ti ti-alert-circle" style="font-size:11px"></i>High priority</div></div>
+      <div class="kcard"><div class="klabel">Avg. Tenure (churned)</div><div class="kval">3.2 mo</div><div class="kdelta"><i class="ti ti-minus" style="font-size:11px"></i>Stable</div></div>
+      <div class="kcard"><div class="klabel">Retention Revenue</div><div class="kval">₹48.2L</div><div class="kdelta up"><i class="ti ti-arrow-up" style="font-size:11px"></i>Recovered</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:1.5rem">
+      <div class="panel">
+        <div class="panel-title">Churn Rate by Month</div>
+        <div style="position:relative;width:100%;height:200px"><canvas id="churnChart" role="img" aria-label="Monthly churn rate bar chart across 12 months">Churn rate trend from January through December.</canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Churn by Customer Segment</div>
+        <div style="position:relative;width:100%;height:200px"><canvas id="churnSegChart" role="img" aria-label="Donut chart of churn rate by customer segment">Churn distribution across B2C, B2B, and Enterprise segments.</canvas></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-bottom:1.5rem">
+      <div class="panel-title">Top Churn Drivers (Root Cause Analysis)</div>
+      <div id="churnDrivers"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="panel">
+        <div class="panel-title">Retention Action Impact</div>
+        <div style="position:relative;width:100%;height:180px"><canvas id="retentionChart" role="img" aria-label="Grouped bar chart comparing churn rate before and after retention campaigns">Before vs after retention program by segment.</canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Recommended Interventions</div>
+        <ul class="insight-list">
+          <li><div class="ins-icon good"><i class="ti ti-mail" aria-hidden="true"></i></div><div class="ins-text"><strong>Win-back email sequence</strong>Automated 3-email flow for 60-day inactive customers. Projected recovery: 18%</div></li>
+          <li><div class="ins-icon info"><i class="ti ti-gift" aria-hidden="true"></i></div><div class="ins-text"><strong>Loyalty discount trigger</strong>Offer 10% coupon when purchase gap exceeds 45 days. Est. churn reduction: 1.2%</div></li>
+          <li><div class="ins-icon warn"><i class="ti ti-phone" aria-hidden="true"></i></div><div class="ins-text"><strong>Proactive CS outreach</strong>Flag high-LTV customers after single complaint. Priority queue for 500+ orders.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="kpidefs" class="tab-content">
+    <div class="kpi-def-grid">
+      <div class="kdef"><div class="kdef-name"><i class="ti ti-trending-up" style="color:#185FA5;font-size:15px" aria-hidden="true"></i>Conversion Rate</div><div class="kdef-formula">CR = (Conversions / Total Visitors) × 100</div><div class="kdef-why">Measures how effectively traffic is turned into paying customers. A low CR with high traffic signals a UX or pricing problem. Industry benchmark: 2–4% for e-commerce.</div><div class="kdef-val">3.4% <span style="font-size:12px;color:var(--color-text-secondary)">Current</span></div></div>
+      <div class="kdef"><div class="kdef-name"><i class="ti ti-user-x" style="color:#A32D2D;font-size:15px" aria-hidden="true"></i>Customer Churn Rate</div><div class="kdef-formula">CCR = (Lost Customers / Start Customers) × 100</div><div class="kdef-why">Tracks the percentage of customers who stop buying in a period. High churn erodes LTV and increases CAC pressure. Target: below 5% monthly for subscription businesses.</div><div class="kdef-val">4.8% <span style="font-size:12px;color:var(--color-text-secondary)">This Month</span></div></div>
+      <div class="kdef"><div class="kdef-name"><i class="ti ti-shopping-cart" style="color:#0F6E56;font-size:15px" aria-hidden="true"></i>Average Order Value</div><div class="kdef-formula">AOV = Total Revenue / Number of Orders</div><div class="kdef-why">Directly impacts revenue growth without needing more customers. Upselling and bundling strategies target AOV. Growing AOV by 10% can outperform a 15% traffic increase in profitability.</div><div class="kdef-val">₹2,840 <span style="font-size:12px;color:var(--color-text-secondary)">Per Order</span></div></div>
+      <div class="kdef"><div class="kdef-name"><i class="ti ti-coin" style="color:#854F0B;font-size:15px" aria-hidden="true"></i>Customer Acquisition Cost</div><div class="kdef-formula">CAC = Total Marketing Spend / New Customers</div><div class="kdef-why">Tells how much is spent to win one customer. The CAC:LTV ratio must be 1:3 or better for sustainable growth. Rising CAC is an early warning of market saturation or poor channel mix.</div><div class="kdef-val">₹620 <span style="font-size:12px;color:var(--color-text-secondary)">Per Customer</span></div></div>
+      <div class="kdef" style="grid-column:span 2"><div class="kdef-name"><i class="ti ti-star" style="color:#185FA5;font-size:15px" aria-hidden="true"></i>Net Promoter Score (NPS)</div><div class="kdef-formula">NPS = % Promoters (9–10) − % Detractors (0–6)</div><div class="kdef-why">A single-question loyalty metric that predicts referral growth and long-term retention. Companies with NPS above 50 grow at 2× the rate of competitors. Tracked monthly and segmented by cohort to spot service degradation early. Current score of 54 places the business in the "Excellent" range for e-commerce.</div><div class="kdef-val">NPS 54 <span style="font-size:12px;color:var(--color-text-secondary)">Excellent · 62% Promoters · 8% Detractors</span></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const DATA={
+  all:{cr:[2.8,3.0,3.1,3.4,3.6,3.9,4.1,3.8,3.5,3.4,3.2,3.0],aov:[2400,2500,2600,2750,2900,3100,3200,3000,2850,2840,2700,2650],churn:[5.2,5.0,4.9,4.8,4.6,4.4,4.2,4.5,4.7,4.8,5.0,5.1],cac:[680,660,640,630,610,590,580,600,620,620,640,650]},
+  q1:{cr:[2.8,3.0,3.1],aov:[2400,2500,2600],churn:[5.2,5.0,4.9],cac:[680,660,640]},
+  q2:{cr:[3.4,3.6,3.9],aov:[2750,2900,3100],churn:[4.8,4.6,4.4],cac:[630,610,590]},
+  q3:{cr:[4.1,3.8,3.5],aov:[3200,3000,2850],churn:[4.2,4.5,4.7],cac:[580,600,620]},
+  q4:{cr:[3.4,3.2,3.0],aov:[2840,2700,2650],churn:[4.8,5.0,5.1],cac:[620,640,650]}
+};
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const QMONS={all:MONTHS,q1:['Jan','Feb','Mar'],q2:['Apr','May','Jun'],q3:['Jul','Aug','Sep'],q4:['Oct','Nov','Dec']};
+let selKPI='cr',trendChartObj=null;
+
+const kpis=[
+  {id:'cr',label:'Conversion Rate',fmt:v=>v.toFixed(1)+'%',delta:'+0.6%',up:true,color:'#185FA5'},
+  {id:'churn',label:'Churn Rate',fmt:v=>v.toFixed(1)+'%',delta:'+0.3%',up:false,color:'#A32D2D'},
+  {id:'aov',label:'Avg Order Value',fmt:v=>'₹'+Math.round(v).toLocaleString(),delta:'+₹240',up:true,color:'#0F6E56'},
+  {id:'cac',label:'Acq. Cost (CAC)',fmt:v=>'₹'+Math.round(v),delta:'-₹60',up:true,color:'#854F0B'},
+  {id:'nps',label:'NPS Score',fmt:()=>'54',delta:'+7 pts',up:true,color:'#533ab7'}
+];
+
+function avg(arr){return arr.reduce((a,b)=>a+b,0)/arr.length}
+
+function buildKPIs(){
+  const q=document.getElementById('qFilter').value;
+  const d=DATA[q]||DATA.all;
+  const grid=document.getElementById('kpiGrid');
+  grid.innerHTML='';
+  kpis.forEach(k=>{
+    const val=k.id==='nps'?54:avg(d[k.id]||[54]);
+    const div=document.createElement('div');
+    div.className='kcard'+(k.id===selKPI?' sel':'');
+    div.onclick=()=>{selKPI=k.id;buildKPIs();buildTrend()};
+    div.innerHTML=`<div class="klabel">${k.label}</div><div class="kval">${k.fmt(val)}</div><div class="kdelta ${k.up?'up':'down'}"><i class="ti ti-arrow-${k.up?'up':'down'}" style="font-size:11px"></i>${k.delta}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+function buildTrend(){
+  const q=document.getElementById('qFilter').value;
+  const d=DATA[q]||DATA.all;
+  const mons=QMONS[q];
+  const kObj=kpis.find(k=>k.id===selKPI)||kpis[0];
+  const vals=(d[selKPI]||mons.map(()=>54));
+  document.getElementById('trendLabel').textContent=kObj.label;
+  const leg=document.getElementById('trendLegend');
+  leg.innerHTML=`<div class="leg-item"><span class="leg-sq" style="background:${kObj.color}"></span>${kObj.label}</div>`;
+  if(trendChartObj)trendChartObj.destroy();
+  trendChartObj=new Chart(document.getElementById('trendChart'),{
+    type:'line',
+    data:{labels:mons,datasets:[{label:kObj.label,data:vals,borderColor:kObj.color,backgroundColor:kObj.color+'22',fill:true,tension:0.4,pointRadius:3,pointHoverRadius:5,borderDash:[]}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>kObj.fmt(ctx.raw)}}},scales:{y:{ticks:{callback:v=>kObj.fmt(v)},grid:{color:'rgba(128,128,128,0.08)'}},x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0}}}}
+  });
+}
+
+function buildSegBars(){
+  const segs=[
+    {name:'B2C',rev:62,color:'#185FA5'},
+    {name:'B2B',rev:28,color:'#0F6E56'},
+    {name:'Enterprise',rev:10,color:'#854F0B'}
+  ];
+  const s=document.getElementById('segFilter').value;
+  const show=s==='all'?segs:segs.filter(x=>x.name.toLowerCase()===s.toLowerCase());
+  document.getElementById('segBars').innerHTML=show.map(sg=>`<div class="seg-bar"><div class="seg-label"><span>${sg.name}</span><span>${sg.rev}%</span></div><div class="seg-track"><div class="seg-fill" style="width:${sg.rev}%;background:${sg.color}"></div></div></div>`).join('');
+}
+
+function buildFunnel(){
+  const steps=[
+    {label:'Visitors',n:250000,color:'#185FA5'},
+    {label:'Product View',n:87500,color:'#378ADD'},
+    {label:'Add to Cart',n:26250,color:'#0F6E56'},
+    {label:'Checkout',n:10500,color:'#1D9E75'},
+    {label:'Purchased',n:8500,color:'#639922'}
+  ];
+  const max=steps[0].n;
+  document.getElementById('funnel').innerHTML=steps.map(s=>`<div class="funnel-row"><div class="funnel-label">${s.label}</div><div class="funnel-bar-wrap"><div class="funnel-fill" style="width:${(s.n/max*100).toFixed(1)}%;background:${s.color}">${(s.n/max*100).toFixed(0)}%</div></div><div class="funnel-count">${(s.n/1000).toFixed(0)}K</div></div>`).join('');
+}
+
+function buildInsights(){
+  const ins=[
+    {type:'good',icon:'ti-trending-up',title:'CR up 21% YoY',desc:'Conversion rate grew from 2.8% to 3.4%, driven by checkout UX improvements in Q3.'},
+    {type:'warn',icon:'ti-user-x',title:'Churn uptick in Q4',desc:'Churn rose 0.9pp in Q4. Early signals point to post-festive season disengagement.'},
+    {type:'info',icon:'ti-coin',title:'CAC improving',desc:'Customer acquisition cost fell ₹60 this year due to better paid social targeting.'},
+    {type:'danger',icon:'ti-alert-circle',title:'Cart abandonment at 60%',desc:'60% of add-to-cart sessions do not complete. Retargeting window is 2 hours.'}
+  ];
+  document.getElementById('insights').innerHTML=ins.map(i=>`<li><div class="ins-icon ${i.type}"><i class="ti ${i.icon}" aria-hidden="true"></i></div><div class="ins-text"><strong>${i.title}</strong>${i.desc}</div></li>`).join('');
+}
+
+function buildChurnCharts(){
+  const monthly=[5.2,5.0,4.9,4.8,4.6,4.4,4.2,4.5,4.7,4.8,5.0,5.1];
+  new Chart(document.getElementById('churnChart'),{
+    type:'bar',
+    data:{labels:MONTHS,datasets:[{label:'Churn %',data:monthly,backgroundColor:monthly.map(v=>v>5?'#E24B4A':v>4.5?'#EF9F27':'#1D9E75'),borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%'},min:3,max:6,grid:{color:'rgba(128,128,128,0.08)'}},x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0}}}}
+  });
+  new Chart(document.getElementById('churnSegChart'),{
+    type:'doughnut',
+    data:{labels:['B2C','B2B','Enterprise'],datasets:[{data:[58,31,11],backgroundColor:['#185FA5','#0F6E56','#854F0B'],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'65%'}
+  });
+  new Chart(document.getElementById('retentionChart'),{
+    type:'bar',
+    data:{labels:['B2C','B2B','Enterprise'],datasets:[{label:'Before',data:[6.1,4.2,2.8],backgroundColor:'#B5D4F4',borderRadius:3},{label:'After',data:[4.8,3.5,2.1],backgroundColor:'#185FA5',borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%'},grid:{color:'rgba(128,128,128,0.08)'}},x:{grid:{display:false}}}}
+  });
+  const drivers=[
+    {label:'Price sensitivity / competitor',pct:34,color:'#E24B4A'},
+    {label:'Poor post-purchase support',pct:28,color:'#EF9F27'},
+    {label:'Product quality issues',pct:19,color:'#185FA5'},
+    {label:'Infrequent engagement',pct:12,color:'#0F6E56'},
+    {label:'Other / unattributed',pct:7,color:'#888780'}
+  ];
+  document.getElementById('churnDrivers').innerHTML=drivers.map(d=>`<div class="seg-bar"><div class="seg-label"><span>${d.label}</span><span>${d.pct}%</span></div><div class="seg-track"><div class="seg-fill" style="width:${d.pct*2}%;background:${d.color}"></div></div></div>`).join('');
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function updateAll(){buildKPIs();buildTrend();buildSegBars();buildFunnel();buildInsights()}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  updateAll();
+  buildChurnCharts();
+});
+updateAll();
+buildChurnCharts();
+</script>
